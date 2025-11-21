@@ -35,14 +35,6 @@ export class NotesComponent {
   }
 
   addNote() {
-    if (!this.newNote.title || this.newNote.title.trim() === '') {
-      alert("Title tidak boleh kosong!");
-      return;
-    }
-    if (!this.newNote.content || this.newNote.content.trim() === '') {
-      alert("Content tidak boleh kosong!");
-      return;
-    }
     this.notesService.createNote(this.newNote).subscribe(() => {
       this.newNote = { title: '', content: '' };
       this.loadNotes();
