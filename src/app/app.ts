@@ -1,11 +1,19 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Home } from './home/home';
+import { Header } from './components/header/header';
+import { NotesComponent } from './components/notes/notes';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [Home, Header, NotesComponent],
+  template: `
+    <app-header></app-header>
+    <main>
+      <app-home></app-home>
+      <app-notes></app-notes>
+    </main>
+  `,
 })
 export class App {
   protected readonly title = signal('astrapay-frontend');

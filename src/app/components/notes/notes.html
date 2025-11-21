@@ -1,0 +1,64 @@
+<div class="notes-wrapper">
+    <h2>Notes</h2>
+  
+    <section class="card">
+      <h3>Add Note</h3>
+      <form #noteForm="ngForm" (ngSubmit)="addNote()">
+
+        <input 
+          type="text" 
+          name="title"
+          [(ngModel)]="newNote.title"
+          required
+          #titleRef="ngModel">
+      
+        <div *ngIf="titleRef.invalid && titleRef.touched" style="color: red;">
+          Title wajib diisi
+        </div>
+
+        <input 
+          type="text" 
+          name="content"
+          [(ngModel)]="newNote.content"
+          required
+          #contentRef="ngModel">
+      
+        <div *ngIf="contentRef.invalid && contentRef.touched" style="color: red;">
+          Content wajib diisi
+        </div>
+      
+        <button type="submit" [disabled]="noteForm.invalid">
+          Add Note
+        </button>
+      
+      </form>      
+    </section>
+  
+    <hr />
+  
+    <section *ngIf="selectedNote" class="card edit">
+      <h3>Edit Note</h3>
+      <input [(ngModel)]="selectedNote.title" />
+      <textarea [(ngModel)]="selectedNote.content"></textarea>
+      <div>
+        <button (click)="updateNote()">Update</button>
+        <button (click)="selectedNote = null">Cancel</button>
+      </div>
+    </section>
+  
+    <hr />
+  
+    <div *ngIf="loading()" class="loading">Loading notes...</div>
+  
+    <div class="grid">
+      <div class="note-card" *ngFor="let note of notes()">
+        <h4>{{ note.title }}</h4>
+        <p>{{ note.content }}</p>
+        <div class="actions">
+          <button (click)="edit(note)">Edit</button>
+          <button (click)="delete(note.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
